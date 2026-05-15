@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Celina ❤️</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #2b0f1f, #0d1b4d);
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .hearts {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255,255,255,0.2);
+      animation: float 10s linear infinite;
+      font-size: 20px;
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1200px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 5rem;
+      margin-bottom: 10px;
+      color: #ffccd9;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      line-height: 1.8;
+    }
+
+    .counter {
+      margin-top: 30px;
+      background: rgba(255,255,255,0.08);
+      padding: 20px 35px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+
+    .counter h2 {
+      margin-bottom: 10px;
+      font-size: 1.4rem;
+    }
+
+    .time {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #ffd6e7;
+    }
+
+    section {
+      margin-top: 100px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+      color: #ffd6e7;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 20px;
+      transition: 0.4s ease;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    }
+
+    .gallery img:hover {
+      transform: scale(1.03);
+    }
+
+    .letter {
+      background: rgba(255,255,255,0.08);
+      padding: 40px;
+      border-radius: 25px;
+      line-height: 2;
+      font-size: 1.1rem;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 25px rgba(0,0,0,0.3);
+    }
+
+    .letter strong {
+      color: #ffd6e7;
+    }
+
+    .music-box {
+      text-align: center;
+      padding: 40px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 25px;
+    }
+
+    .music-box a {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 15px 25px;
+      border-radius: 999px;
+      background: #ffd6e7;
+      color: #111;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .music-box a:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 60px 20px 30px;
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 3.5rem;
+      }
+
+      .hero p {
+        font-size: 1.1rem;
+      }
+
+      .letter {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hearts" id="hearts"></div>
+
+  <div class="container">
+
+    <section class="hero">
+      <h1>Para mi chaparra ❤️</h1>
+
+      <p>
+        Un año contigo se siente como haber encontrado un lugar seguro incluso a la distancia.
+        Gracias por cada llamada, cada desvelo, cada risa y cada momento que convirtió estos
+        365 días en algo imposible de olvidar.
+      </p>
+
+      <div class="counter">
+        <h2>Tiempo que llevamos juntos ✨</h2>
+        <div class="time" id="timeTogether"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Nuestros recuerdos 📸</h2>
+
+      <div class="gallery">
+        <img src="foto1.jpg" alt="foto1">
+        <img src="foto2.jpg" alt="foto2">
+        <img src="foto3.jpg" alt="foto3">
+        <img src="foto4.jpg" alt="foto4">
+        <img src="foto5.jpg" alt="foto5">
+        <img src="foto6.jpg" alt="foto6">
+        <img src="foto7.jpg" alt="foto7">
+        <img src="foto8.jpg" alt="foto8">
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Una carta para ti 💌</h2>
+
+      <div class="letter">
+        <p>
+          <strong>Celina</strong>,
+          <br><br>
+          Holaaaaaaa mi amor. Que rapido ha pasado el tiempo, y hoy se cumple un año de estar juntos, 
+          han sido 12 meses en los que me has hecho muy feliz, y me cuesta creer too lo que 
+          significado para mi.
+          <br><br>
+          Incluso estando lejos, logras hacerme sentir acompañado. Tu voz calma mis días difíciles,
+          tus mensajes alegran mis mañanas y cada momento contigo se convirtió en algo que guardo
+          con muchísimo cariño.
+          <br><br>
+          Gracias por confiar en mí, por escucharme, por hacerme reír y por quedarte incluso cuando
+          la distancia complica las cosas.
+          <br><br>
+          Este año contigo me hizo entender que amar también es elegir todos los días a la misma
+          persona, incluso cuando no puedes abrazarla.
+          <br><br>
+          Disculpame por las veces que sin querer te he lastimado, yo no sabia lo que era amar asi,
+          y he cometido muchos errores por amarte tanto.
+          <br><br>
+          Y si este fue apenas el primer año… entonces quiero imaginar todos los recuerdos que todavía
+          nos faltan por crear.
+          <br><br>
+          Yo nunca habia creido en el destino, pero tu me has enseñado a creer en el, cuando comenzaste
+          a contarme sobre el hilo rojo cambio mi forma de ver la vida. Porque entre millones de 
+          caminos, el hilo rojo me llevo hasta ti.
+          <br><br>
+          Feliz primer aniversario, chaparra. 
+          <br><br>
+          Te amo muchísimo ❤️
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Nuestra canción 🎵</h2>
+
+      <div class="music-box">
+        <p>
+          Cada historia tiene una canción que la acompaña.
+          La nuestra siempre me recordará a ti.
+        </p>
+
+        <a href="https://www.youtube.com/watch?v=sD9_l3oDOag&list=RDsD9_l3oDOag&start_radio=1" target="_blank">
+          Escuchar “Riptide”
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      Hecho con muchísimo amor para Celina ❤️
+    </footer>
+
+  </div>
+
+  <script>
+    const startDate = new Date('2025-04-16T00:00:00');
+
+    function updateCounter() {
+      const now = new Date();
+      const diff = now - startDate;
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('timeTogether').innerHTML =
+        `${days} días, ${hours} horas, ${minutes} minutos y ${seconds} segundos`;
+    }
+
+    setInterval(updateCounter, 1000);
+    updateCounter();
+
+    const heartsContainer = document.getElementById('hearts');
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+      heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 10000);
+    }
+
+    setInterval(createHeart, 400);
+  </script>
+  <section class="love-animation">
+
+  <svg viewBox="0 0 200 200" class="heart-svg">
+    <path d="M100 180 
+             L20 100 
+             A40 40 0 1 1 100 60
+             A40 40 0 1 1 180 100
+             Z"/>
+  </svg>
+
+  <h2 class="love-text">
+    ya no te enojes tanto,<br>
+    acuérdate que te amo ❤️
+  </h2>
+
+</section>
+
+<style>
+
+.love-animation{
+  margin-top:120px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+.heart-svg{
+  width:300px;
+  fill:none;
+  stroke:#ff4f9a;
+  stroke-width:3;
+  filter:drop-shadow(0 0 15px #ff4f9a);
+}
+
+.heart-svg path{
+  stroke-dasharray:600;
+  stroke-dashoffset:600;
+  animation:drawHeart 5s ease forwards infinite;
+}
+
+@keyframes drawHeart{
+  0%{
+    stroke-dashoffset:600;
+    opacity:0;
+  }
+
+  20%{
+    opacity:1;
+  }
+
+  100%{
+    stroke-dashoffset:0;
+  }
+}
+
+.love-text{
+  margin-top:30px;
+  text-align:center;
+  font-size:2rem;
+  color:#ffd6ea;
+  animation:fadeText 6s infinite;
+  text-shadow:0 0 15px #ff4f9a;
+}
+
+@keyframes fadeText{
+  0%{
+    opacity:0;
+    transform:translateY(20px);
+  }
+
+  30%{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  80%{
+    opacity:1;
+  }
+
+  100%{
+    opacity:0;
+  }
+}
+
+</style>
+
+</body>
+</html>
